@@ -1,25 +1,29 @@
-const $demo = document.querySelector('.demo');
+
+const demo = document.querySelector(".demo");
+
 let processing = false;
 
-$demo.addEventListener('click', () => {
+demo.addEventListener("click", () => {
+
   if (processing) return;
-  let reverting = false;
+
   processing = true;
-  const $endListener = document.createElement('div');
-  $endListener.classList.add('demo-transitionend-listener');
-  $demo.appendChild($endListener);
-  const layoutTrigger = $demo.offsetTop;
-  $demo.classList.add('s--processing');
-  
-  $endListener.addEventListener('transitionend', () => {
-    if (reverting) return;
-    reverting = true;
-    $demo.classList.add('s--reverting');
-  });
-  
+
+  // Start animation
+  demo.classList.add("s--processing");
+
+  // Prevent another click during animation
+  demo.disabled = true;
+
+  // Wait until the confirmation animation finishes
   setTimeout(() => {
-    $demo.removeChild($endListener);
-    $demo.classList.remove('s--processing', 's--reverting');
+
+    demo.classList.remove("s--processing");
+
+    demo.disabled = false;
+
     processing = false;
+
   }, 10000);
+
 });
